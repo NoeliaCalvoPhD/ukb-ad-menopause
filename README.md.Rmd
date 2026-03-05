@@ -1,0 +1,168 @@
+# UK Biobank Menopause and Alzheimer's Disease Analysis
+
+Reproducible analysis pipeline examining the association between menopause type and Alzheimer's disease risk using UK Biobank data.
+
+This project implements a fully reproducible statistical workflow using the R pipeline framework **targets**.
+
+---
+
+## Overview
+
+This analysis investigates whether menopause type is associated with Alzheimer's disease diagnosis in the UK Biobank cohort.
+
+The workflow includes:
+
+- Data loading and cleaning
+- Descriptive statistics
+- Group comparisons (ANOVA and chi-square tests)
+- Firth logistic regression models
+- Generation of publication-ready figures
+
+The entire analysis pipeline is automated and reproducible.
+
+---
+
+## Project Structure
+
+```
+ukb-ad-menopause/
+│
+├── _targets.R              # Main pipeline controller
+│
+├── R/
+│   ├── functions.R         # Statistical functions and models
+│   └── data_cleaning.R     # Data preprocessing
+│
+├── data/
+│   └── raw/                # Raw input data (not tracked in Git)
+│
+├── output/
+│   └── figures/            # Generated figures
+│
+├── README.md
+└── .gitignore
+```
+
+---
+
+## Pipeline
+
+The workflow is implemented using the R package **targets**, which ensures:
+
+- reproducibility
+- efficient recomputation
+- clear dependency tracking
+- scalable analyses
+
+The pipeline automatically runs the following steps:
+
+1. Load raw UK Biobank data
+2. Clean and prepare variables
+3. Run descriptive statistics
+4. Fit logistic regression models
+5. Generate odds ratio plots
+6. Save figures to the output directory
+
+---
+
+## Running the Analysis
+
+### 1 Install Required Packages
+
+```r
+install.packages(c("targets","tarchetypes"))
+```
+
+### 2 Run the Pipeline
+
+```r
+targets::tar_make()
+```
+
+### 3 Visualize the Pipeline
+
+```r
+targets::tar_visnetwork()
+```
+
+This command displays the analysis dependency graph.
+
+---
+
+## Statistical Methods
+
+### Descriptive Statistics
+
+- Group differences in continuous variables were assessed using **ANOVA**.
+- Post-hoc comparisons were performed using **Tukey tests**.
+- Categorical variables were assessed using **chi-square tests**.
+
+### Regression Models
+
+Alzheimer's disease risk was modeled using **Firth logistic regression** to address potential small-sample bias and separation.
+
+Models included:
+
+- Combined menopause types
+- Bilateral oophorectomy group
+- Surgical menopause group
+
+Covariates included:
+
+- APOE4 status
+- Hypertension
+- Years of education
+- Age at recruitment
+- Age at menopause
+
+---
+
+## Outputs
+
+The pipeline produces:
+
+### Figures
+
+```
+output/figures/figure1.png
+```
+
+This figure contains:
+
+- Combined menopause model
+- BO-only model
+- SM-only model
+
+Each panel shows odds ratios with 95% confidence intervals on a log scale.
+
+---
+
+## Data Availability
+
+UK Biobank data are subject to access restrictions and cannot be publicly shared.
+
+This repository contains **analysis code only**.
+
+---
+
+## Reproducibility
+
+This project is designed to be fully reproducible.
+
+The pipeline framework ensures that:
+
+- results are regenerated automatically
+- intermediate steps are tracked
+- analyses can be rerun with updated data
+
+---
+
+## Author
+
+Noelia Calvo, PhD
+
+---
+
+## License
+
+This repository is provided for research and reproducibility purposes.

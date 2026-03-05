@@ -1,0 +1,13 @@
+# Ignore raw data
+data/raw/
+
+# Ignore large outputs
+output/
+
+# R session files
+.Rhistory
+.RData
+.Rproj.user/
+
+# macOS system files
+.DS_Store
